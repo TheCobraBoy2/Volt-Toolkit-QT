@@ -4,7 +4,7 @@ project(VoltToolbox VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Svg)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -17,10 +17,22 @@ qt_add_executable(appVoltToolbox
     main.cpp
 )
 
+qt_add_resources(appVoltToolbox "icons"
+    Prefix "/"
+    FILES volt-mark.svg
+)
+set_source_files_properties(Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(appVoltToolbox
     URI VoltToolbox
     QML_FILES
-        Main.qml
+        Main.qml VoltToolbox.qml Theme.qml
+        Copy.qml Heading.qml Mono.qml Glyph.qml Badge.qml Surface.qml
+        VoltButton.qml PageHeader.qml ToolDialog.qml
+        HomePage.qml ToolsPage.qml SettingsPage.qml
+    RESOURCES
+        volt-mark.svg volt-hero.svg
+        SpaceGrotesk.ttf DMSans.ttf SpaceMono-Regular.ttf
+    SOURCES ToolRunner.h ToolRunner.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -35,7 +47,7 @@ set_target_properties(appVoltToolbox PROPERTIES
 )
 
 target_link_libraries(appVoltToolbox
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Svg
 )
 
 install(TARGETS appVoltToolbox
